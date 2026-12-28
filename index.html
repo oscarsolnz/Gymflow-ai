@@ -796,12 +796,28 @@
             </div>
           </div>
 
+          <!-- Active Rest-Time Feed Card (Auto-appears while timer is running) -->
+          <div id="restFeedCard" class="glass-iridescent p-4 space-y-2 hidden">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                <span id="restFeedBadge" class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full" style="background:rgba(255,255,255,0.65);color:#F97316;">🎯 Enfoque</span>
+                <span class="text-[10px] font-bold t-muted">En descanso</span>
+              </div>
+              <button onclick="rotateTip(true)" class="neu-btn px-2.5 py-1 text-[11px]">Siguiente →</button>
+            </div>
+            <div id="restFeedBody" class="cf-block">
+              <div id="restFeedTitle" class="text-xs font-black t-primary"></div>
+              <p id="restFeedText" class="text-xs t-secondary mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+
           <!-- Daily Tip Mini-Card -->
           <div class="glass px-4 py-3 flex items-center justify-between gap-3">
             <div id="miniTipBox" class="cf-block min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
-                <span id="miniTipBadge" class="text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full" style="background:var(--accent-soft);color:var(--accent);">🎯 Tip</span>
-                <span id="miniTipCount" class="text-[10px] font-bold t-muted tabular-nums">1 / 160</span>
+                <span id="miniTipBadge" class="text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full" style="background:var(--accent-soft);color:var(--accent);">💡 Tip</span>
+                <span id="miniTipCount" class="text-[10px] font-bold t-muted tabular-nums">1 / 205</span>
               </div>
               <div id="miniTipTitle" class="text-xs font-extrabold t-primary mt-1 truncate">Cargando...</div>
               <p id="miniTipText" class="text-[11px] t-secondary mt-0.5 line-clamp-2 leading-snug"></p>
@@ -820,7 +836,7 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span id="comboHeader" class="text-[10.5px] font-extrabold uppercase tracking-wider" style="color:var(--accent);">Combinación 3 Días (5 Opciones)</span>
-                <span class="text-[10px] font-semibold t-muted">Estética & V-Taper</span>
+                <span class="text-[10px] font-semibold t-muted">Estética · Definición</span>
               </div>
               <div id="comboGrid" class="combo-grid"></div>
             </div>
@@ -924,26 +940,26 @@
         </section>
 
         <!-- ===================================================================
-             TAB 3: ✦ TIPS & IA (160 Tips & Curiosidades | Torpedo de Técnicas)
+             TAB 3: ✦ TIPS & IA (205 Tips, Curiosidades & Enfoque | Torpedo)
              =================================================================== -->
         <section id="view-tips" class="tab-view hidden space-y-3.5">
           <header class="px-0.5">
-            <h2 class="text-xl font-black t-primary">✦ Tips & Técnicas</h2>
-            <p class="text-xs t-muted">160 conocimientos sin repetir + guía uniestación</p>
+            <h2 class="text-xl font-black t-primary">✦ Tips & Enfoque</h2>
+            <p class="text-xs t-muted">205 piezas sin repetir + guía uniestación</p>
           </header>
 
           <div class="seg-wrap">
             <div id="tipsSubThumb" class="seg-thumb"></div>
-            <button onclick="setTipsSub('deck')" id="btnTipsDeck" class="seg-btn t-primary">160 Tips & Datos</button>
+            <button onclick="setTipsSub('deck')" id="btnTipsDeck" class="seg-btn t-primary">205 Tips & Enfoque</button>
             <button onclick="setTipsSub('torpedo')" id="btnTipsTorpedo" class="seg-btn t-muted">Torpedo Técnicas</button>
           </div>
 
-          <!-- Sub-tab: 160 Tips -->
+          <!-- Sub-tab: 205 Tips -->
           <div id="tipsDeckPane" class="cf-block space-y-3.5">
             <div class="glass p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span id="fullTipBadge" class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:var(--accent-soft);color:var(--accent);">🎯 Tip Técnico</span>
-                <span id="fullTipProgressText" class="text-[11px] font-bold t-muted tabular-nums">Vistos 1 / 160 · Sin repetir</span>
+                <span id="fullTipBadge" class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:var(--accent-soft);color:var(--accent);">💡 Tip Técnico</span>
+                <span id="fullTipProgressText" class="text-[11px] font-bold t-muted tabular-nums">Vistos 1 / 205 · Sin repetir</span>
               </div>
               <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--ring-track);">
                 <div id="fullTipProgressBar" class="h-full rounded-full transition-all duration-500" style="width:1%;background:linear-gradient(90deg,#F97316,#FB923C);"></div>
@@ -960,9 +976,10 @@
 
             <div class="glass p-4 space-y-3">
               <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                <button onclick="setTipFilter('all')" id="tf-all" class="day-pill active">Todos (160)</button>
+                <button onclick="setTipFilter('all')" id="tf-all" class="day-pill active">Todos (205)</button>
                 <button onclick="setTipFilter('tip')" id="tf-tip" class="day-pill">Tips (80)</button>
                 <button onclick="setTipFilter('curiosity')" id="tf-curiosity" class="day-pill">Curiosidades (80)</button>
+                <button onclick="setTipFilter('focus')" id="tf-focus" class="day-pill">🎯 Enfoque (45)</button>
                 <button onclick="setTipFilter('fav')" id="tf-fav" class="day-pill">⭐ Favoritos</button>
               </div>
               <input id="tipSearch" oninput="renderTipsList()" type="text" placeholder="Buscar por músculo o palabra..." class="neu-field px-3.5 py-2.5" />
@@ -1100,10 +1117,75 @@
           </div>
 
           <footer class="pt-2 text-center text-xs font-semibold t-muted">
-            © Oscar Sol · GymFlow AI
+            © Oscar Sol · Performance Edition
           </footer>
         </section>
+  <!-- Modal: Apple Watch Series 10 (Dual Mode: Fixed Zero-Fail + Variable) -->
+  <div id="watchModal" class="modal-backdrop" onclick="if(event.target===this) closeSheet('watchModal')">
+    <div class="modal-sheet glass p-5 space-y-3.5">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--accent);">Temporizador Nativo · ≤120s</div>
+          <h3 class="text-base font-black t-primary">Apple Watch Series 10</h3>
+        </div>
+        <button onclick="closeSheet('watchModal')" class="neu-btn w-8 h-8 flex items-center justify-center text-xs">✕</button>
+      </div>
 
+      <div class="watch-body">
+        <div class="watch-screen">
+          <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.12)" stroke-width="6" fill="none" />
+            <circle id="watchMockRing" cx="50" cy="50" r="42" stroke="#F97316" stroke-width="6" fill="none"
+              stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-[8px] font-extrabold uppercase tracking-widest text-orange-400">OSCAR SOL</span>
+            <span id="watchMockText" class="text-2xl font-black tabular-nums text-white">01:30</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Mode Switcher -->
+      <div class="seg-wrap">
+        <div id="watchModeThumb" class="seg-thumb"></div>
+        <button onclick="setWatchMode('fixed')" id="btnWatchFixed" class="seg-btn t-primary">Atajos Fijos (Cero Fallos)</button>
+        <button onclick="setWatchMode('var')" id="btnWatchVar" class="seg-btn t-muted">Atajo Único (Variable)</button>
+      </div>
+
+      <!-- Modo 1: Atajos Fijos (1 sola acción en iOS, sin variables) -->
+      <div id="watchFixedPane" class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <a href="shortcuts://run-shortcut?name=Gym20" target="_top" rel="noopener" onclick="startTimer(20)" class="neu-btn py-2.5 text-center text-xs no-underline block">⌚ Gym20 (20s)</a>
+          <a href="shortcuts://run-shortcut?name=Gym60" target="_top" rel="noopener" onclick="startTimer(60)" class="neu-btn py-2.5 text-center text-xs no-underline block">⌚ Gym60 (60s)</a>
+          <a href="shortcuts://run-shortcut?name=Gym90" target="_top" rel="noopener" onclick="startTimer(90)" class="btn-solar py-2.5 text-center text-xs no-underline block">⌚ Gym90 (90s)</a>
+          <a href="shortcuts://run-shortcut?name=Gym120" target="_top" rel="noopener" onclick="startTimer(120)" class="btn-solar py-2.5 text-center text-xs no-underline block">⌚ Gym120 (120s)</a>
+        </div>
+        <div class="glass-inner p-3.5 text-xs t-secondary space-y-1.5 leading-relaxed">
+          <div class="font-extrabold t-primary">Recomendado (1 acción por atajo, sin errores de texto):</div>
+          <div>1. Abre la app <strong>Atajos</strong> en tu iPhone y toca <strong>+</strong>.</div>
+          <div>2. Agrega solo 1 acción: <strong>Iniciar temporizador</strong> → pon <strong>90</strong> y toca la palabra azul <em>minutos</em> para cambiarla a <strong>segundos</strong>.</div>
+          <div>3. Nómbralo exactamente <code class="font-bold t-primary">Gym90</code> (repite para <code class="font-bold t-primary">Gym20</code>, <code class="font-bold t-primary">Gym60</code> y <code class="font-bold t-primary">Gym120</code>).</div>
+        </div>
+      </div>
+
+      <!-- Modo 2: Atajo Único con Variable -->
+      <div id="watchVarPane" class="space-y-2.5 hidden">
+        <a id="watchMainLink" href="shortcuts://run-shortcut?name=GymFlowTimer&input=text&text=90" target="_top" rel="noopener"
+          class="btn-solar block text-center w-full py-3 text-xs no-underline">
+          ⌚ Enviar <span id="watchSecLabel">90</span>s al Apple Watch
+        </a>
+        <div id="watchQuickBar" class="grid grid-cols-5 gap-1.5"></div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold t-muted shrink-0">Nombre:</span>
+          <input id="watchNameField" oninput="updateWatchLinks()" type="text" value="GymFlowTimer" class="neu-field px-3 py-2" />
+        </div>
+        <div class="glass-inner p-3.5 text-xs t-secondary space-y-1.5 leading-relaxed">
+          <div class="font-extrabold t-primary">Pasos exactos en Atajos de iOS (Español):</div>
+          <div>1. <strong>Recibir Texto</strong> de <em>Entrada del atajo</em>.</div>
+          <div>2. <strong>Obtener números</strong> de <em>Entrada del atajo</em>.</div>
+          <div>3. <strong>Iniciar temporizador</strong> de <em>[Números]</em> <strong>segundos</strong> <span style="color:var(--accent);font-weight:700;">(¡toca "minutos" y cámbialo a "segundos"!)</span>.</div>
+          <div>4. <em>Opcional:</em> <strong>Abrir app → Safari</strong> para volver automático.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1410,6 +1492,215 @@
 
     // =========================================================================
     // 2. ROUTINES (5 EN TURNO 3-DAY + 5 EN DESCANSO 4-7 DAY, NORMAL & DENSE)
+    //    STRICTLY: recTech + recReason per exercise, intensity ONLY on final set
+    // =========================================================================
+    function mkEx(name, group, rx, setup, prev, kg, reps, count, recTech = "Drop Set", recReason = "En la última serie para exprimir tensión sin fatiga extra.") {
+      const sets = [];
+      for (let i = 0; i < count; i++) {
+        const isLast = i === count - 1;
+        sets.push({
+          kg, reps,
+          rir: isLast ? "Fallo" : (i === count - 2 ? "RIR 1" : "RIR 2"),
+          tech: isLast ? recTech : "Normal",
+          done: false,
+          sub: {
+            d1kg: Math.max(5, Math.round(kg * 0.75)), d1r: 8,
+            d2kg: Math.max(5, Math.round(kg * 0.55)), d2r: 10,
+            rp1: 4, rp2: 3,
+            myo1: 5, myo2: 4, myo3: 4,
+            cl1: 4, cl2: 4, cl3: 4,
+            part: 6, tempo: "4-1-1", forced: 2
+          }
+        });
+      }
+      return { name, group, rx, setup, prev, recTech, recReason, sets };
+    }
+
+    const ROUTINES = {
+      turno: {
+        ppl3: {
+          title: "PPL 3D", sub: "Empuje / Tirón / Pierna",
+          normal: [
+            { label: "D1 · Empuje", exercises: [
+              mkEx("Press de pecho en máquina (Hoist ROC-IT)", "Pecho", "4×8–10 · Retención fuerza", "Asiento 4 · Respaldo 2", "65 kg × 10", 65, 10, 4, "Drop Set", "Última serie: baja el pin en 2s para exprimir tensión sin castigar hombros."),
+              mkEx("Press de hombros con discos (Star Trac)", "Hombros", "3×8–10 · Empuje guiado", "Asiento 3 · Neutro", "40 kg × 10", 40, 10, 3, "Rest-Pause", "Última serie: 15–20s de pausa para sumar 3–5 reps limpias con carga alta."),
+              mkEx("Apertura de pecho en máquina (Hoist Dual)", "Pecho", "3×12 · Aislamiento", "Brazos punto 3", "50 kg × 12", 50, 12, 3, "Parciales", "Última serie: 5–6 medias reps en estiramiento al llegar al fallo técnico."),
+              mkEx("Elevaciones laterales en máquina (Star Trac)", "Hombros", "4×14 · Deltoides lateral", "Asiento 3 · Codos fijos", "30 kg × 14", 30, 14, 4, "Myo-Reps", "Última serie: activación + 3 mini-bloques de 4–5 reps con 15s de pausa."),
+              mkEx("Fondos en máquina (Hoist ROC-IT)", "Tríceps", "3×10 · Tríceps pesado", "Torso recto", "70 kg × 10", 70, 10, 3, "Drop Set", "Última serie: descarga rápida de placas manteniendo codos pegados.")
+            ]},
+            { label: "D2 · Tirón", exercises: [
+              mkEx("Jalón al pecho en máquina (Hoist ROC-IT)", "Espalda", "4×10 · Amplitud dorsal", "Rodillos firmes", "70 kg × 10", 70, 10, 4, "Drop Set", "Última serie: cambia el pin al instante y controla el estiramiento dorsal."),
+              mkEx("Remo con apoyo al pecho y discos", "Espalda", "4×10 · Densidad espalda", "Pecho pegado", "50 kg × 10", 50, 10, 4, "Rest-Pause", "Última serie: 20s de pausa sin fatigar zona lumbar para exprimir espalda alta."),
+              mkEx("Remo sentado en polea baja (agarre V)", "Espalda", "3×12 · Control escapular", "Agarre V", "60 kg × 12", 60, 12, 3, "Excéntrica 4s", "Última serie: 4s de bajada controlada para maximizar tensión mecánica."),
+              mkEx("Pájaros en máquina (Hoist Dual)", "Hombros", "3×15 · Posterior hombro", "Asiento 4", "35 kg × 15", 35, 15, 3, "Myo-Reps", "Última serie: alta densidad metabólica con pausas cortas de 15s."),
+              mkEx("Curl de bíceps en máquina (Hoist ROC-IT)", "Bíceps", "4×12 · Aislamiento", "Codos alineados", "40 kg × 12", 40, 12, 4, "Drop Set", "Última serie: 2 descargas rápidas manteniendo muñecas neutras.")
+            ]},
+            { label: "D3 · Pierna", exercises: [
+              mkEx("Sentadilla péndulo con discos (Panatta)", "Cuádriceps", "4×10 · Compuesto clave", "Pies medio-bajos", "40 kg × 10", 40, 10, 4, "Cluster", "Última serie: bloques 4+4+4 con 15–20s para cuidar técnica y SNC en déficit."),
+              mkEx("Curl femoral acostado (Hoist ROC-IT)", "Femoral", "4×12 · Isquios", "Cadera fija", "45 kg × 12", 45, 12, 4, "Parciales", "Última serie: 5–6 parciales en estiramiento al fallar el rango completo."),
+              mkEx("Empuje de cadera en máquina (Booty Builder)", "Glúteos", "3×12 · Cadena posterior", "Plataforma alta", "60 kg × 12", 60, 12, 3, "Excéntrica 4s", "Última serie: bajada en 4s para máxima tensión sin rebote."),
+              mkEx("Extensión de piernas (Nautilus)", "Cuádriceps", "3×14 · Recto femoral", "Respaldo 3", "55 kg × 14", 55, 14, 3, "Drop Set", "Última serie: baja el pin en 2s sosteniendo 1s arriba cada rep."),
+              mkEx("Elevación de gemelos en máquina (Hoist ROC-IT)", "Pantorrillas", "3×15 · Sóleo/gemelo", "Pausa 2s abajo", "60 kg × 15", 60, 15, 3, "Myo-Reps", "Última serie: pausas de 15s respetando estiramiento completo abajo.")
+            ]}
+          ],
+          dense: [
+            { label: "D1 · Empuje Denso", exercises: [
+              mkEx("Press de pecho en máquina (Hoist ROC-IT)", "Pecho", "6×10 · Alta densidad", "Asiento 4", "65 kg × 10", 65, 10, 6, "Drop Set", "Solo en Serie 6: baja el pin en 2s para cerrar el bloque con máxima tensión."),
+              mkEx("Elevaciones laterales en máquina (Star Trac)", "Hombros", "5×14 · Alta densidad", "Asiento 3", "30 kg × 14", 30, 14, 5, "Myo-Reps", "Solo en Serie 5: mini-bloques de 15s sin soltar la máquina."),
+              mkEx("Fondos en máquina (Hoist ROC-IT)", "Tríceps", "5×10 · Alta densidad", "Torso recto", "70 kg × 10", 70, 10, 5, "Drop Set", "Solo en Serie 5: 2 descargas rápidas protegiendo hombros.")
+            ]},
+            { label: "D2 · Tirón Denso", exercises: [
+              mkEx("Jalón al pecho en máquina (Hoist ROC-IT)", "Espalda", "6×10 · Alta densidad", "Rodillos firmes", "70 kg × 10", 70, 10, 6, "Drop Set", "Solo en Serie 6: descarga rápida manteniendo el estiramiento dorsal."),
+              mkEx("Remo con apoyo al pecho y discos", "Espalda", "5×10 · Alta densidad", "Pecho apoyado", "50 kg × 10", 50, 10, 5, "Rest-Pause", "Solo en Serie 5: 20s de pausa para exprimir espalda alta sin fatiga lumbar."),
+              mkEx("Curl de bíceps en máquina (Hoist ROC-IT)", "Bíceps", "5×12 · Alta densidad", "Codos apoyados", "40 kg × 12", 40, 12, 5, "Myo-Reps", "Solo en Serie 5: rondas cortas de 15s con técnica estricta.")
+            ]},
+            { label: "D3 · Pierna Densa", exercises: [
+              mkEx("Sentadilla péndulo con discos (Panatta)", "Cuádriceps", "5×10 · Alta densidad", "Pies medio-bajos", "40 kg × 10", 40, 10, 5, "Cluster", "Solo en Serie 5: bloques 4+4+4 con 20s para sostener fuerza en definición."),
+              mkEx("Curl femoral acostado (Hoist ROC-IT)", "Femoral", "5×12 · Alta densidad", "Cadera fija", "45 kg × 12", 45, 12, 5, "Parciales", "Solo en Serie 5: 5–6 parciales en estiramiento al fallo."),
+              mkEx("Empuje de cadera en máquina (Booty Builder)", "Glúteos", "4×12 · Alta densidad", "Plataforma alta", "60 kg × 12", 60, 12, 4, "Excéntrica 4s", "Solo en Serie 4: bajada lenta de 4s para máxima tensión.")
+            ]}
+          ]
+        },
+        fb3: {
+          title: "Full Body 3D", sub: "Estético A / B / C",
+          normal: [
+            { label: "Día A", exercises: [
+              mkEx("Press de pecho en máquina (Hoist ROC-IT)", "Pecho", "4×10 · Empuje", "Asiento 4", "65 kg × 10", 65, 10, 4, "Drop Set", "Última serie: descarga rápida de placas manteniendo codos a 45°."),
+              mkEx("Jalón al pecho en máquina (Hoist ROC-IT)", "Espalda", "4×10 · Tirón vertical", "Rodillos firmes", "70 kg × 10", 70, 10, 4, "Drop Set", "Última serie: cambia el pin en 2s y controla la fase excéntrica."),
+              mkEx("Sentadilla péndulo con discos (Panatta)", "Cuádriceps", "4×10 · Pierna", "Pies medios", "40 kg × 10", 40, 10, 4, "Cluster", "Última serie: 4+4+4 con 15–20s para proteger rodillas y SNC."),
+              mkEx("Elevaciones laterales en máquina (Star Trac)", "Hombros", "3×15 · Hombro", "Asiento 3", "30 kg × 15", 30, 15, 3, "Myo-Reps", "Última serie: 3 mini-bloques de 15s para congestión lateral.")
+            ]},
+            { label: "Día B", exercises: [
+              mkEx("Press de hombros con discos (Star Trac)", "Hombros", "4×10 · Hombro", "Agarre neutro", "40 kg × 10", 40, 10, 4, "Rest-Pause", "Última serie: 15–20s de pausa para sumar reps con carga pesada."),
+              mkEx("Remo con apoyo al pecho y discos", "Espalda", "4×10 · Espalda alta", "Pecho pegado", "50 kg × 10", 50, 10, 4, "Rest-Pause", "Última serie: 20s de pausa sin balancear el torso."),
+              mkEx("Prensa de piernas a 45° (Hoist)", "Cuádriceps", "4×12 · Cuádriceps", "Pies bajos-medios", "120 kg × 12", 120, 12, 4, "Cluster", "Última serie: bloques cortos con 20s sin despegar zona lumbar."),
+              mkEx("Curl femoral acostado (Hoist ROC-IT)", "Femoral", "3×12 · Femoral", "Cadera fija", "45 kg × 12", 45, 12, 3, "Parciales", "Última serie: 5–6 parciales controladas en estiramiento.")
+            ]},
+            { label: "Día C", exercises: [
+              mkEx("Sentadilla hack con discos", "Cuádriceps", "4×10 · Cuádriceps", "Pies paralelos", "60 kg × 10", 60, 10, 4, "Excéntrica 4s", "Última serie: bajada en 4s eliminando el rebote abajo."),
+              mkEx("Jalón al pecho en torre (multi-agarre)", "Espalda", "4×10 · Dorsal", "Agarre neutro", "65 kg × 10", 65, 10, 4, "Drop Set", "Última serie: baja el pin en 2s manteniendo agarre neutro."),
+              mkEx("Apertura de pecho en máquina (Hoist Dual)", "Pecho", "3×12 · Pecho", "Punto 3", "50 kg × 12", 50, 12, 3, "Parciales", "Última serie: 5–6 medias reps en estiramiento al fallo."),
+              mkEx("Curl de bíceps en máquina (Hoist ROC-IT)", "Bíceps", "4×12 · Bíceps", "Codos fijos", "40 kg × 12", 40, 12, 4, "Drop Set", "Última serie: 2 descargas rápidas sin doblar muñecas.")
+            ]}
+          ],
+          dense: []
+        },
+        tpt3: {
+          title: "Torso / Pierna / Torso", sub: "Énfasis Estético Superior",
+          normal: [
+            { label: "D1 · Torso A", exercises: [
+              mkEx("Press de pecho en máquina (Hoist ROC-IT)", "Pecho", "4×10 · Pecho", "Asiento 4", "65 kg × 10", 65, 10, 4, "Drop Set", "Última serie: descarga de pin en 2s para exprimir tensión."),
+              mkEx("Jalón al pecho en máquina (Hoist ROC-IT)", "Espalda", "4×10 · Espalda", "Rodillos firmes", "70 kg × 10", 70, 10, 4, "Drop Set", "Última serie: cambia el pin rápido manteniendo control."),
+              mkEx("Elevaciones laterales en máquina (Star Trac)", "Hombros", "4×15 · Hombro", "Asiento 3", "30 kg × 15", 30, 15, 4, "Myo-Reps", "Última serie: 3 mini-bloques de 15s de descanso."),
+              mkEx("Fondos en máquina (Hoist ROC-IT)", "Tríceps", "3×12 · Tríceps", "Torso recto", "70 kg × 12", 70, 12, 3, "Drop Set", "Última serie: baja el pin manteniendo codos cerrados.")
+            ]},
+            { label: "D2 · Pierna", exercises: [
+              mkEx("Sentadilla péndulo con discos (Panatta)", "Cuádriceps", "4×10 · Cuádriceps", "Pies medios", "40 kg × 10", 40, 10, 4, "Cluster", "Última serie: 4+4+4 con 20s para máxima calidad técnica."),
+              mkEx("Curl femoral acostado (Hoist ROC-IT)", "Femoral", "4×12 · Femoral", "Cadera fija", "45 kg × 12", 45, 12, 4, "Parciales", "Última serie: parciales en estiramiento al fallo."),
+              mkEx("Empuje de cadera en máquina (Booty Builder)", "Glúteos", "4×12 · Glúteo", "Plataforma alta", "60 kg × 12", 60, 12, 4, "Excéntrica 4s", "Última serie: 4s de bajada controlada.")
+            ]},
+            { label: "D3 · Torso B", exercises: [
+              mkEx("Press de pecho con discos (Star Trac)", "Pecho", "4×10 · Pecho", "Asiento 3", "45 kg × 10", 45, 10, 4, "Rest-Pause", "Última serie: 20s de pausa para sacar 3–5 reps extra."),
+              mkEx("Remo sentado en polea baja (agarre V)", "Espalda", "4×12 · Espalda", "Agarre V", "60 kg × 12", 60, 12, 4, "Drop Set", "Última serie: baja el pin en 2s manteniendo pecho erguido."),
+              mkEx("Pájaros en máquina (Hoist Dual)", "Hombros", "3×15 · Posterior", "Asiento 4", "35 kg × 15", 35, 15, 3, "Myo-Reps", "Última serie: pausas de 15s para redondear hombro posterior."),
+              mkEx("Curl de bíceps en máquina (Hoist ROC-IT)", "Bíceps", "4×12 · Bíceps", "Codos fijos", "40 kg × 12", 40, 12, 4, "Drop Set", "Última serie: 2 descargas rápidas con técnica limpia.")
+            ]}
+          ],
+          dense: []
+        },
+        arnold3: {
+          title: "Arnold 3D · Bloques", sub: "Pecho-Esp / Homb-Braz / Pierna",
+          normal: [
+            { label: "D1 · Pecho / Esp.", exercises: [
+              mkEx("Press de pecho en máquina (Hoist ROC-IT)", "Pecho", "4×10 · Pecho", "Asiento 4", "65 kg × 10", 65, 10, 4, "Drop Set", "Última serie: descarga rápida de placas."),
+              mkEx("Apertura de pecho en máquina (Hoist Dual)", "Pecho", "3×12 · Pecho", "Punto 3", "50 kg × 12", 50, 12, 3, "Parciales", "Última serie: 5–6 parciales en estiramiento."),
+              mkEx("Jalón al pecho en máquina (Hoist ROC-IT)", "Espalda", "4×10 · Espalda", "Rodillos", "70 kg × 10", 70, 10, 4, "Drop Set", "Última serie: baja el pin en 2s."),
+              mkEx("Remo con apoyo al pecho y discos", "Espalda", "4×10 · Espalda", "Pecho pegado", "50 kg × 10", 50, 10, 4, "Rest-Pause", "Última serie: 20s de pausa sin balanceo.")
+            ]},
+            { label: "D2 · Homb. / Braz.", exercises: [
+              mkEx("Press de hombros con discos (Star Trac)", "Hombros", "4×10 · Hombros", "Neutro", "40 kg × 10", 40, 10, 4, "Rest-Pause", "Última serie: 15–20s de pausa para reps extra."),
+              mkEx("Elevaciones laterales en máquina (Star Trac)", "Hombros", "4×15 · Lateral", "Asiento 3", "30 kg × 15", 30, 15, 4, "Myo-Reps", "Última serie: 3 mini-bloques de 15s."),
+              mkEx("Curl de bíceps en máquina (Hoist ROC-IT)", "Bíceps", "4×12 · Bíceps", "Codos fijos", "40 kg × 12", 40, 12, 4, "Drop Set", "Última serie: descarga rápida de placas."),
+              mkEx("Fondos en máquina (Hoist ROC-IT)", "Tríceps", "4×10 · Tríceps", "Torso recto", "70 kg × 10", 70, 10, 4, "Drop Set", "Última serie: cambia el pin en 2s.")
+            ]},
+            { label: "D3 · Pierna", exercises: [
+              mkEx("Prensa de piernas a 45° (Hoist)", "Cuádriceps", "4×12 · Pierna", "Pies bajos-medios", "120 kg × 12", 120, 12, 4, "Cluster", "Última serie: bloques 4+4+4 con 20s de pausa."),
+              mkEx("Curl femoral acostado (Hoist ROC-IT)", "Femoral", "4×12 · Femoral", "Cadera fija", "45 kg × 12", 45, 12, 4, "Parciales", "Última serie: parciales en estiramiento."),
+              mkEx("Máquina de abdominales", "Core", "4×15 · Core", "Rango completo", "40 kg × 15", 40, 15, 4, "Rest-Pause", "Última serie: 15s de pausa para 4–5 reps extra.")
+            ]}
+          ],
+          dense: []
+        },
+        hybrid3: {
+          title: "Híbrido Estético", sub: "Torso / Pierna / Brazos-Hombro",
+          normal: [
+            { label: "D1 · Torso", exercises: [
+              mkEx("Press de pecho en máquina (Hoist ROC-IT)", "Pecho", "4×10 · Pecho", "Asiento 4", "65 kg × 10", 65, 10, 4, "Drop Set", "Última serie: descarga rápida de placas."),
+              mkEx("Remo con apoyo al pecho y discos", "Espalda", "4×10 · Espalda", "Pecho apoyado", "50 kg × 10", 50, 10, 4, "Rest-Pause", "Última serie: 20s de pausa con pecho fijo."),
+              mkEx("Press de hombros con discos (Star Trac)", "Hombros", "3×10 · Hombro", "Neutro", "40 kg × 10", 40, 10, 3, "Rest-Pause", "Última serie: 15–20s de pausa para sumar reps.")
+            ]},
+            { label: "D2 · Pierna", exercises: [
+              mkEx("Sentadilla péndulo con discos (Panatta)", "Cuádriceps", "4×10 · Cuádriceps", "Pies medios", "40 kg × 10", 40, 10, 4, "Cluster", "Última serie: bloques 4+4+4 con 20s."),
+              mkEx("Empuje de cadera en máquina (Booty Builder)", "Glúteos", "4×12 · Glúteo", "Plataforma alta", "60 kg × 12", 60, 12, 4, "Excéntrica 4s", "Última serie: 4s de bajada controlada."),
+              mkEx("Curl femoral acostado (Hoist ROC-IT)", "Femoral", "4×12 · Femoral", "Cadera fija", "45 kg × 12", 45, 12, 4, "Parciales", "Última serie: parciales en estiramiento.")
+            ]},
+            { label: "D3 · Hombro y Brazos", exercises: [
+              mkEx("Elevaciones laterales en máquina (Star Trac)", "Hombros", "5×15 · Lateral", "Asiento 3", "30 kg × 15", 30, 15, 5, "Myo-Reps", "Última serie: 3 mini-bloques de 15s."),
+              mkEx("Jalón al pecho en torre (multi-agarre)", "Espalda", "4×10 · Dorsal", "Agarre neutro", "65 kg × 10", 65, 10, 4, "Drop Set", "Última serie: baja el pin en 2s."),
+              mkEx("Curl de bíceps en máquina (Hoist ROC-IT)", "Bíceps", "4×12 · Bíceps", "Codos apoyados", "40 kg × 12", 40, 12, 4, "Drop Set", "Última serie: 2 descargas rápidas."),
+              mkEx("Fondos en máquina (Hoist ROC-IT)", "Tríceps", "4×10 · Tríceps", "Torso recto", "70 kg × 10", 70, 10, 4, "Drop Set", "Última serie: descarga rápida manteniendo codos pegados.")
+            ]}
+          ],
+          dense: []
+        }
+      },
+      descanso: {
+        d7: { title: "7 Días · PPL x2 + Brazos", sub: "6 PPL + Esp. Brazos", normal: [], dense: [] },
+        d6: { title: "6 Días · PPL", sub: "Push / Pull / Legs x2", normal: [], dense: [] },
+        d5ppl: { title: "5 Días · PPL + T/P", sub: "PPL + Torso / Pierna", normal: [], dense: [] },
+        d5tp: { title: "5 Días · T/P + Brazos", sub: "Torso / Pierna + Brazos", normal: [], dense: [] },
+        d4: { title: "4 Días · Torso / Pierna", sub: "Torso / Pierna x2", normal: [], dense: [] }
+      }
+    };
+
+    // Auto-build dense variants & descanso splits cleanly (technique STRICTLY on final set)
+    (function buildAllSplits() {
+      const normalizeSets = (ex) => {
+        ex.sets.forEach((s, idx) => {
+          const isLast = idx === ex.sets.length - 1;
+          s.tech = isLast ? (ex.recTech || 'Drop Set') : 'Normal';
+          s.rir = isLast ? 'Fallo' : (idx === ex.sets.length - 2 ? 'RIR 1' : 'RIR 2');
+          s.done = false;
+        });
+      };
+      const cloneDay = (d, lbl, dense = false) => {
+        const exs = JSON.parse(JSON.stringify(d.exercises));
+        const list = dense ? exs.slice(0, 3).map(e => {
+          while (e.sets.length < 5) e.sets.push(JSON.parse(JSON.stringify(e.sets[0])));
+          normalizeSets(e);
+          e.rx = `${e.sets.length}×${e.sets[0].reps} · Alta Densidad (Técnica en S${e.sets.length})`;
+          return e;
+        }) : exs.map(e => { normalizeSets(e); return e; });
+        return { label: lbl, exercises: list };
+      };
+      ['fb3', 'tpt3', 'arnold3', 'hybrid3'].forEach(k => {
+        ROUTINES.turno[k].dense = ROUTINES.turno[k].normal.map(d => cloneDay(d, d.label + " Denso", true));
+      });
+      const p = ROUTINES.turno.ppl3.normal[0], u = ROUTINES.turno.ppl3.normal[1], l = ROUTINES.turno.ppl3.normal[2];
+      const t1 = ROUTINES.turno.tpt3.normal[0], t2 = ROUTINES.turno.tpt3.normal[2], arms = ROUTINES.turno.arnold3.normal[1];
+      const makePair = (arr) => ({
+        normal: arr.map(([d, lbl]) => cloneDay(d, lbl, false)),
+        dense: arr.map(([d, lbl]) => cloneDay(d, lbl, true))
+      });
+      Object.assign(ROUTINES.descanso.d7, makePair([[p,"D1 · Push A"],[u,"D2 · Pull A"],[l,"D3 · Legs A"],[p,"D4 · Push B"],[u,"D5 · Pull B"],[l,"D6 · Legs B"],[arms,"D7 · Brazos"]]));
+      Object.assign(ROUTINES.descanso.d6, makePair([[p,"D1 · Push A"],[u,"D2 · Pull A"],[l,"D3 · Legs A"],[p,"D4 · Push B"],[u,"D5 · Pull B"],[l,"D6 · Legs B"]]));
+      Object.assign(ROUTINES.descanso.d5ppl, makePair([[p,"D1 · Push"],[u,"D2 · Pull"],[l,"D3 · Legs"],[t1,"D4 · Torso"],[l,"D5 · Pierna"]]));
+      Object.assign(ROUTINES.descanso.d5tp, makePair([[t1,"D1 · Torso A"],[l,"D2 · Pierna A"],[t2,"D3 · Torso B"],[l,"D4 · Pierna B"],[arms,"D5 · Brazos"]]));
+      Object.assign(ROUTINES.descanso.d4, makePair([[t1,"D1 · Torso A"],[l,"D2 · Pierna A"],[t2,"D3 · Torso B"],[l,"D4 · Pierna B"]]));
+    })();
+
+    // =========================================================================
+    // 3. 205 UNIQUE TIPS, CURIOSITIES & ZERO-CRINGE FOCUS PHRASES (80 + 80 + 45)
     // =========================================================================
     function mkEx(name, group, rx, setup, prev, kg, reps, count, lastTech = "Drop Set") {
       const sets = [];
@@ -1643,7 +1934,7 @@
       ["Controla la bajada (2–3s)", "Dejar caer las placas desperdicia casi la mitad del estímulo hipertrófico de cada repetición."],
       ["Progresión por doble rango", "Cuando alcances el tope de reps (ej. 12) en todas tus series, sube 2.5–5 kg la siguiente semana."],
       ["Micro-progresión inteligente", "Si el salto de placa es muy grande, suma 1–2 reps por serie antes de subir de placa."],
-      ["Clave del V-Taper", "Priorizar jalones verticales + elevaciones laterales crea la ilusión de hombros anchos y cintura estrecha."],
+      ["Proporción estética superior", "Priorizar jalones verticales + elevaciones laterales construye hombros amplios y silueta atlética."],
       ["Más estabilidad = más reclutamiento", "Cuanto más estable es la máquina, más unidades motoras puedes reclutar en el músculo objetivo."],
       ["Descansos de 90–120s", "En compuestos pesados en máquina, 90–120 segundos permiten recuperar ATP y sostener el rendimiento."],
       ["Descansos de 60s en aislamiento", "En bíceps, tríceps, laterales y gemelos, 60s suelen bastar para mantener alta densidad."],
@@ -1700,7 +1991,7 @@
       ["Las 5 reps efectivas", "Solo las últimas ~5 repeticiones cercanas al fallo reclutan simultáneamente las fibras de alto umbral."],
       ["El músculo detecta tensión, no kilos", "12 reps cerca del fallo pueden generar tanta hipertrofia como 6 reps cerca del fallo."],
       ["Síntesis proteica 24–48h", "Tras entrenar duro, la síntesis de proteína muscular permanece elevada entre 24 y 48 horas."],
-      ["El dorsal ancho y la silueta en V", "El latissimus dorsi cubre casi toda la mitad inferior de la espalda y define el V-Taper."],
+      ["El dorsal ancho y la amplitud", "El latissimus dorsi cubre casi toda la mitad inferior de la espalda y define la amplitud superior."],
       ["Dos tercios del brazo son tríceps", "El tríceps representa cerca de 2/3 del volumen total del brazo; priorizarlo agranda el brazo rápido."],
       ["El bíceps supina la muñeca", "Además de flexionar el codo, el bíceps es el principal supinador del antebrazo."],
       ["El recto femoral cruza dos articulaciones", "De las 4 cabezas del cuádriceps, solo el recto femoral cruza cadera y rodilla; la extensión sentado lo aísla."],
@@ -1776,9 +2067,58 @@
       ["Tu mejor rival eres tú", "Superar tus propios números de la semana pasada es la fórmula infalible de la estética."]
     ];
 
+    const RAW_FOCUS = [
+      ["Fuerza en definición", "Mantener tus cargas actuales mientras bajas grasa es la señal más clara de que estás reteniendo músculo."],
+      ["Controla la bajada", "La serie no termina cuando subes el peso; termina cuando controlas el último segundo de la excéntrica."],
+      ["Ejecución sobre ego", "Nadie recuerda cuántos kilos pusiste si las repeticiones fueron cortas. Haz que cada rep cuente."],
+      ["Turno cumplido, sesión cumplida", "Entrenar bien después de un día largo de trabajo construye una consistencia que pocos sostienen."],
+      ["Respira y prepara la serie", "Usa estos segundos de descanso para bajar pulsaciones y entrar enfocado a la siguiente serie."],
+      ["Proteína y paciencia", "La definición limpia no se apura: proteína alta, tensión mecánica real y constancia semana a semana."],
+      ["Calidad en las últimas 3 reps", "Cuando empieza a costar es exactamente cuando se decide el estímulo. Mantén la postura firme."],
+      ["Sin distracciones", "Un buen descanso es breve y medido. Cuando suene el aviso, vuelve a la máquina sin dudar."],
+      ["Cuida tus articulaciones", "Entrenar inteligente hoy te permite seguir progresando en seis meses sin pausas por molestias."],
+      ["Una rep más que ayer", "No necesitas cambiar toda tu rutina; mejorar una sola repetición limpia ya es progreso medible."],
+      ["Enfoque en el músculo objetivo", "Siente el estiramiento y la contracción en cada repetición, no solo el movimiento de la palanca."],
+      ["Déficit inteligente", "En etapa de quema de grasa, prioriza intensidad y técnica impecable por sobre acumular series basura."],
+      ["El registro no miente", "Anotar tus pesos reales te quita las dudas y te da un objetivo concreto cada vez que te sientas."],
+      ["Disciplina silenciosa", "Los mejores físicos se construyen repitiendo lo básico con precisión durante meses."],
+      ["Rango completo", "Baja hasta donde tu movilidad lo permita con control; ahí es donde se gana estética real."],
+      ["Presión estable", "Afirma los pies, apoya bien la espalda y deja que la máquina haga su trabajo de estabilidad."],
+      ["Ritmo constante", "Ni muy lento ni apurado: 2 a 3 segundos bajando, subida firme y sin tirones."],
+      ["Recupera para rendir", "Dormir bien y cumplir tu proteína diaria hacen la mitad del trabajo que empiezas en el gimnasio."],
+      ["Presencia en cada serie", "No pienses en la última máquina; concéntrate solo en ejecutar perfecta la serie que tienes delante."],
+      ["Consistencia sobre intensidad extrema", "Es mejor entrenar sólido al 90% todo el año que quemarte en dos semanas."],
+      ["La última serie define", "Reserva tu técnica de intensidad para el final; llega con la técnica intacta para exprimirla bien."],
+      ["Pausa breve, foco total", "Suelta la tensión de los hombros durante el descanso y visualiza tus repeticiones antes de agarrar el mango."],
+      ["Progreso real en déficit", "Si el peso corporal baja y tus marcas en máquina se mantienen, vas exactamente por el camino correcto."],
+      ["Menos ruido, más precisión", "Ajusta el asiento a tu medida, bloquea el core y ejecuta cada rep igual que la primera."],
+      ["Hidrátate entre series", "Un sorbo de agua en cada descanso ayuda a sostener el rendimiento hasta la última estación."],
+      ["Tensión continua", "No dejes descansar las placas abajo; mantén el músculo trabajando de principio a fin."],
+      ["Escucha a tu cuerpo", "Diferencia el esfuerzo muscular real de una molestia articular. Ajusta el ángulo si hace falta."],
+      ["Plan claro, mente tranquila", "Ya tienes la rutina definida: solo toca ejecutar serie por serie con calma y determinación."],
+      ["Eficiencia en hora punta", "Dominar una sola máquina con varias series efectivas vale más que esperar por tres estaciones."],
+      ["Cierra fuerte", "Las últimas dos estaciones suelen ser las que la mayoría hace apurada; ahí es donde marcas diferencia."],
+      ["Estabilidad es fuerza", "Cuanto más firme estés sobre el asiento, más energía va directo a las fibras que quieres estimular."],
+      ["Paso a paso", "Cada semana bien registrada es un ladrillo más en tu composición corporal."],
+      ["Control respiratorio", "Baja tu frecuencia cardíaca con dos inhalaciones profundas antes de iniciar la siguiente serie."],
+      ["Sin excusas, sin dramas", "Hay días con más energía y días más pesados; en ambos se cumple el plan con criterio."],
+      ["Precisión en el RIR", "Saber detenerte a 1 repetición del fallo técnico te permite rendir fuerte en toda la sesión."],
+      ["Protege tu masa magra", "El entrenamiento pesado y controlado le recuerda a tu cuerpo que ese músculo es indispensable."],
+      ["Enfócate en el proceso", "Los cambios visuales llegan solos cuando tu único objetivo diario es ejecutar bien tu sesión."],
+      ["Respeto por la técnica", "Si pierdes la postura, baja un poco la carga y recupera el control. El músculo responde a la tensión."],
+      ["Micro-objetivos", "No pienses en 12 semanas; piensa en cumplir hoy con tus series y tu meta de proteína."],
+      ["Silencio y ejecución", "Buena música, cronómetro en marcha y foco absoluto en el siguiente bloque."],
+      ["Sostén el estándar", "Haz tu última repetición tan limpia como la primera."],
+      ["Constancia en turno", "Tres sesiones bien estructuradas en semana de turno mantienen tu progreso intacto."],
+      ["Aprovecha tus días libres", "En semana de descanso, usa el tiempo extra para cuidar detalles, pausas y rango completo."],
+      ["Trabajo bien hecho", "Salir del gimnasio sabiendo que diste tensión real sin lesionarte es una sesión perfecta."],
+      ["Tu propio ritmo", "Compite solo contra tus marcas de la semana pasada. Ese es el único indicador que importa."]
+    ];
+
     const TIPS_DB = [
       ...RAW_TIPS.map((x, i) => ({ id: i + 1, type: 'tip', title: x[0], text: x[1] })),
-      ...RAW_CURIOSITIES.map((x, i) => ({ id: i + 81, type: 'curiosity', title: x[0], text: x[1] }))
+      ...RAW_CURIOSITIES.map((x, i) => ({ id: i + 81, type: 'curiosity', title: x[0], text: x[1] })),
+      ...RAW_FOCUS.map((x, i) => ({ id: i + 161, type: 'focus', title: x[0], text: x[1] }))
     ];
 
     const MEDALS = [
@@ -1795,9 +2135,9 @@
     ];
 
     // =========================================================================
-    // 4. STATE & PERSISTENCE (gymflow_oscarsol_v7)
+    // 4. STATE & PERSISTENCE (gymflow_oscar_v7)
     // =========================================================================
-    const STORE_KEY = 'gymflow_oscarsol_v7';
+    const STORE_KEY = 'gymflow_oscar_v7';
     let state = {
       theme: 'claro',
       tab: 'train',
@@ -1810,6 +2150,7 @@
       inventory: JSON.parse(JSON.stringify(DEFAULT_INVENTORY)),
       restrictions: 'Sin sentadilla libre, sin peso muerto pesado y sin press inclinado con peso libre (protección de hombros y muñecas). Solo técnicas uniestación.',
       history: [],
+      lastMaxByEx: {},
       medals: {},
       xp: 0,
       tipDeck: [],
@@ -1824,6 +2165,7 @@
       geminiOk: false,
       geminiMs: 0,
       webhookUrl: '',
+      watchMode: 'fixed',
       watchShortcut: 'GymFlowTimer',
       spotifyList: [
         { name: "Beast Mode", url: "https://open.spotify.com/playlist/37i9dQZF1DX76Wlfdnj7AP" },
@@ -2009,6 +2351,8 @@
       const runningElsewhere = Boolean(tEnd) && state.tab !== 'train';
       pill.classList.toggle('visible', runningElsewhere);
       document.getElementById('miniTimerText').textContent = fmtSec(tRem);
+      const restCard = document.getElementById('restFeedCard');
+      if (restCard) restCard.classList.toggle('hidden', !tEnd);
     }
 
     function updateTimerUI() {
@@ -2046,6 +2390,7 @@
       document.getElementById('timerToggleBtn').textContent = 'Pausar';
       document.getElementById('timerSubText').textContent = s <= 20 ? 'Micro-pausa' : 'Corriendo';
       document.getElementById('timerLiveDot').className = 'w-2 h-2 rounded-full bg-orange-500 animate-pulse';
+      rotateTip(false);
       updateTimerUI();
       tInt = setInterval(updateTimerUI, 250);
     }
@@ -2089,21 +2434,21 @@
       const mLink = document.getElementById('watchMainLink');
       const lbl = document.getElementById('watchSecLabel');
       if (bLink) bLink.href = href;
-      if (mLink) mLink.href = href;
-      if (lbl) lbl.textContent = s;
-
-      const bar = document.getElementById('watchQuickBar');
-      if (bar) {
-        bar.innerHTML = [15, 20, 60, 90, 120].map(sec => `
-          <a href="${buildWatchHref(sec)}" target="_top" rel="noopener" onclick="startTimer(${sec})"
-            class="neu-btn py-2 text-center text-xs no-underline block">${sec}s</a>
-        `).join('');
-      }
+    function setWatchMode(m) {
+      state.watchMode = m;
+      saveState();
+      const thumb = document.getElementById('watchModeThumb');
+      if (thumb) thumb.style.transform = m === 'fixed' ? 'translate3d(0,0,0)' : 'translate3d(100%,0,0)';
+      document.getElementById('btnWatchFixed').className = `seg-btn ${m === 'fixed' ? 't-primary' : 't-muted'}`;
+      document.getElementById('btnWatchVar').className = `seg-btn ${m === 'var' ? 't-primary' : 't-muted'}`;
+      document.getElementById('watchFixedPane').classList.toggle('hidden', m !== 'fixed');
+      document.getElementById('watchVarPane').classList.toggle('hidden', m !== 'var');
     }
 
     function openWatchSheet(el) {
       const inp = document.getElementById('watchNameField');
       if (inp) inp.value = state.watchShortcut || 'GymFlowTimer';
+      setWatchMode(state.watchMode || 'fixed');
       updateWatchLinks();
       unlockMedal('watch_go');
       openSheet(el, 'watchModal');
@@ -2257,31 +2602,23 @@
           </div>`;
       }
       if (s.tech === 'Parciales') {
-        return `
-          <div class="glass-inner p-3 flex items-center justify-between gap-2">
-            <span class="text-xs font-bold" style="color:var(--accent);">Parciales extra:</span>
-            <input type="number" value="${d.part}" onchange="updSub(${ei},${si},'part',this.value)" class="neu-field w-20 py-1.5 text-center font-bold" />
-          </div>`;
-      }
-      if (s.tech === 'Excéntrica 4s') {
-        return `
-          <div class="glass-inner p-3 flex items-center justify-between gap-2">
-            <span class="text-xs font-bold" style="color:var(--accent);">Tempo:</span>
-            <input type="text" value="${d.tempo || '4-1-1'}" onchange="updSub(${ei},${si},'tempo',this.value)" class="neu-field w-24 py-1.5 text-center font-bold" />
-          </div>`;
-      }
-      return `
-        <div class="glass-inner p-3 flex items-center justify-between gap-2">
-          <span class="text-xs font-bold" style="color:var(--accent);">Reps forzadas:</span>
-          <input type="number" value="${d.forced}" onchange="updSub(${ei},${si},'forced',this.value)" class="neu-field w-20 py-1.5 text-center font-bold" />
-        </div>`;
+    function applyLastMax(i) {
+      const ex = getExercises()[i];
+      const rec = state.lastMaxByEx && state.lastMaxByEx[ex.name];
+      if (!rec) return;
+      ex.sets.forEach(s => { if (!s.done) { s.kg = rec.kg; s.reps = rec.reps; } });
+      renderExercises();
+      showToast(`📈 Aplicado ${rec.kg} kg × ${rec.reps}`);
     }
 
     function renderExercises() {
       const list = getExercises();
       let done = 0, total = 0, vol = 0;
 
-      document.getElementById('exerciseList').innerHTML = list.map((ex, i) => `
+      document.getElementById('exerciseList').innerHTML = list.map((ex, i) => {
+        const lastMax = state.lastMaxByEx && state.lastMaxByEx[ex.name];
+        const maxLabel = lastMax ? `${lastMax.kg} kg × ${lastMax.reps}` : (ex.prev || 'Sin marca previa aún');
+        return `
         <article class="glass p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -2291,8 +2628,16 @@
             <button onclick="openAISheet(${i}, this)" class="neu-btn mag-lift px-2.5 py-1.5 text-[11px] shrink-0">¿Ocupada? IA</button>
           </div>
 
-          <div class="glass-inner px-3 py-2 text-[11px] font-semibold t-secondary">
-            🎯 <strong>Coach Rx:</strong> ${ex.rx} · Anterior: <strong class="t-primary">${ex.prev}</strong>
+          <div class="glass-inner px-3 py-2 text-[11px] leading-snug" style="border-color:var(--accent-border);background:var(--accent-soft);">
+            <span class="font-extrabold" style="color:var(--accent);">⚡ Técnica recomendada: ${ex.recTech || 'Drop Set'}</span>
+            <span class="t-secondary"> — ${ex.recReason || 'Aplicar solo en la última serie efectiva.'}</span>
+          </div>
+
+          <div class="glass-inner px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+            <div class="min-w-0 t-secondary truncate">
+              📈 <strong>Última vez (máx):</strong> <strong class="t-primary">${maxLabel}</strong>
+            </div>
+            ${lastMax ? `<button onclick="applyLastMax(${i})" class="neu-btn px-2.5 py-1 text-[10px] shrink-0">Aplicar máx</button>` : ''}
           </div>
 
           <input type="text" value="${ex.setup}" onchange="updSetup(${i},this.value)"
@@ -2343,13 +2688,13 @@
             <button onclick="remSet(${i})" class="neu-btn py-2 text-xs t-muted">– Serie</button>
           </div>
         </article>
-      `).join('');
+      `}).join('');
 
       document.getElementById('doneSetsEl').textContent = done;
       document.getElementById('totalSetsEl').textContent = total;
       document.getElementById('setsBarEl').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
       document.getElementById('volTotalEl').textContent = `${vol.toLocaleString('es-CL')} kg`;
-      document.getElementById('kcalEstEl').textContent = `~${Math.round(vol * 0.045)} kcal · ${state.mode === 'dense' ? 'Alta densidad' : 'Proporción clásica'}`;
+      document.getElementById('kcalEstEl').textContent = `~${Math.round(vol * 0.045)} kcal · ${state.mode === 'dense' ? 'Alta densidad' : 'Definición · Retención'}`;
     }
 
     function updSetup(i, v) { getExercises()[i].setup = v; }
@@ -2422,6 +2767,11 @@
         estado: '💾 Guardada local'
       };
       state.history.unshift(row);
+      if (!state.lastMaxByEx) state.lastMaxByEx = {};
+      const prevM = state.lastMaxByEx[ex.name];
+      if (!prevM || Number(s.kg) > Number(prevM.kg) || (Number(s.kg) === Number(prevM.kg) && Number(s.reps) >= Number(prevM.reps))) {
+        state.lastMaxByEx[ex.name] = { kg: Number(s.kg), reps: Number(s.reps), fecha: row.fecha };
+      }
       saveState();
       closeSheet('confirmModal');
       renderExercises();
@@ -2607,8 +2957,8 @@
       XLSX.utils.book_append_sheet(wb, ws1, "Registro_Series");
       XLSX.utils.book_append_sheet(wb, ws2, "Avances_1RM");
       XLSX.utils.book_append_sheet(wb, ws3, "Inventario_Gym");
-      XLSX.writeFile(wb, "GymFlow_OscarSol.xlsx");
-      showToast('📥 GymFlow_OscarSol.xlsx (3 hojas) descargado');
+      XLSX.writeFile(wb, "GymFlow_OscarSol_Registro.xlsx");
+      showToast('📥 GymFlow_OscarSol_Registro.xlsx (3 hojas) descargado');
     }
 
     function downloadCSV() {
@@ -2659,16 +3009,17 @@
     function getCurTip() { return TIPS_DB.find(t => t.id === state.tipCur) || TIPS_DB[0]; }
 
     function rotateTip(notify = false) {
-      const m = document.getElementById('miniTipBox'), f = document.getElementById('fullTipCardBody');
+      const m = document.getElementById('miniTipBox'), f = document.getElementById('fullTipCardBody'), r = document.getElementById('restFeedBody');
       if (m) m.classList.add('is-fading');
       if (f) f.classList.add('is-fading');
+      if (r) r.classList.add('is-fading');
       setTimeout(() => {
         let nextId = state.tipDeck.find(id => !state.tipSeen.includes(id));
         if (!nextId) {
           state.tipSeen = [];
           state.tipDeck = shuffle(TIPS_DB.map(t => t.id));
           nextId = state.tipDeck[0];
-          if (notify) showToast('¡Viste los 160! Rebarajando mazo');
+          if (notify) showToast(`¡Viste los ${TIPS_DB.length}! Rebarajando mazo`);
         }
         state.tipCur = nextId;
         if (!state.tipSeen.includes(nextId)) state.tipSeen.push(nextId);
@@ -2677,20 +3028,32 @@
         renderTipUI();
         if (m) m.classList.remove('is-fading');
         if (f) f.classList.remove('is-fading');
+        if (r) r.classList.remove('is-fading');
       }, 220);
     }
 
     function renderTipUI() {
       const t = getCurTip();
+      const total = TIPS_DB.length;
       const seen = state.tipSeen.length;
-      document.getElementById('miniTipBadge').textContent = t.type === 'tip' ? '🎯 Tip' : '🔬 Dato';
-      document.getElementById('miniTipCount').textContent = `${seen} / 160`;
+      const badgeTxt = t.type === 'tip' ? '💡 Tip Técnico' : (t.type === 'curiosity' ? '🧬 Curiosidad' : '🎯 Enfoque');
+      const shortBadge = t.type === 'tip' ? '💡 Tip' : (t.type === 'curiosity' ? '🧬 Dato' : '🎯 Enfoque');
+
+      document.getElementById('miniTipBadge').textContent = shortBadge;
+      document.getElementById('miniTipCount').textContent = `${seen} / ${total}`;
       document.getElementById('miniTipTitle').textContent = t.title;
       document.getElementById('miniTipText').textContent = t.text;
 
-      document.getElementById('fullTipBadge').textContent = t.type === 'tip' ? '🎯 Tip Técnico' : '🔬 Curiosidad';
-      document.getElementById('fullTipProgressText').textContent = `Vistos ${seen} / 160 · Sin repetir`;
-      document.getElementById('fullTipProgressBar').style.width = `${Math.round((seen / 160) * 100)}%`;
+      const rfBadge = document.getElementById('restFeedBadge');
+      const rfTitle = document.getElementById('restFeedTitle');
+      const rfText = document.getElementById('restFeedText');
+      if (rfBadge) rfBadge.textContent = badgeTxt;
+      if (rfTitle) rfTitle.textContent = t.title;
+      if (rfText) rfText.textContent = t.text;
+
+      document.getElementById('fullTipBadge').textContent = badgeTxt;
+      document.getElementById('fullTipProgressText').textContent = `Vistos ${seen} / ${total} · Sin repetir`;
+      document.getElementById('fullTipProgressBar').style.width = `${Math.round((seen / total) * 100)}%`;
       document.getElementById('fullTipTitle').textContent = t.title;
       document.getElementById('fullTipText').textContent = t.text;
       document.getElementById('btnTipFav').textContent = state.tipFavs.includes(t.id) ? '⭐ Favorito' : '☆ Favorito';
@@ -2704,7 +3067,10 @@
 
     function setTipFilter(f) {
       state.tipFilter = f;
-      ['all', 'tip', 'curiosity', 'fav'].forEach(k => document.getElementById('tf-' + k).classList.toggle('active', k === f));
+      ['all', 'tip', 'curiosity', 'focus', 'fav'].forEach(k => {
+        const el = document.getElementById('tf-' + k);
+        if (el) el.classList.toggle('active', k === f);
+      });
       renderTipsList();
     }
 
@@ -2713,11 +3079,12 @@
       const items = TIPS_DB.filter(t => {
         if (state.tipFilter === 'tip' && t.type !== 'tip') return false;
         if (state.tipFilter === 'curiosity' && t.type !== 'curiosity') return false;
+        if (state.tipFilter === 'focus' && t.type !== 'focus') return false;
         if (state.tipFilter === 'fav' && !state.tipFavs.includes(t.id)) return false;
         if (q && !t.title.toLowerCase().includes(q) && !t.text.toLowerCase().includes(q)) return false;
         return true;
       });
-      document.getElementById('tipsCatalog').innerHTML = items.slice(0, 40).map(t => `
+      document.getElementById('tipsCatalog').innerHTML = items.slice(0, 50).map(t => `
         <div onclick="state.tipCur=${t.id};renderTipUI();" class="glass-inner p-3 cursor-pointer">
           <div class="text-xs font-extrabold t-primary">${t.title}</div>
           <p class="text-[11px] t-muted mt-0.5 leading-snug">${t.text}</p>
