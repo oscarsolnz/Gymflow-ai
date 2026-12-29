@@ -112,12 +112,15 @@
     .odo-strip { display: flex; flex-direction: column; transition: transform 0.42s cubic-bezier(.22, 1.15, .36, 1); will-change: transform; }
     .odo-strip span { height: 1.1em; line-height: 1.1em; text-align: center; }
 
-    .carousel-depth { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 14px; scroll-padding: 0 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .carousel-depth::-webkit-scrollbar { display: none; }
-    .carousel-slide { flex: 0 0 92%; scroll-snap-align: center; transition: transform 0.24s ease, opacity 0.24s ease; transform-origin: center center; will-change: transform, opacity; }
-    .carousel-slide .card { margin-bottom: 0; height: 100%; }
+    /* Tarjetas apiladas de ancho completo con efectos táctiles */
+    .routine-stack { display: flex; flex-direction: column; gap: 14px; padding-bottom: 12px; }
+    .routine-stack-item { position: relative; border-radius: var(--radius); transition: transform 0.24s cubic-bezier(.22,1,.36,1), box-shadow 0.24s ease; }
+    .routine-stack-item::before { content: ""; position: absolute; left: 10px; right: 10px; bottom: -6px; height: 14px; border-radius: 0 0 18px 18px; background: var(--bg-elev); border: 1px solid var(--border); opacity: 0.55; z-index: -1; pointer-events: none; transition: transform 0.24s ease, opacity 0.24s ease; }
+    .routine-stack-item:hover { transform: translateY(-2px); }
+    .routine-stack-item:active { transform: scale(0.988); }
+    .routine-stack-item .card { margin-bottom: 0; border-color: var(--border-strong); box-shadow: inset 0 1px 0 var(--bevel-top), 0 12px 26px rgba(0,0,0,0.22); }
 
-    .swipe-shell { position: relative; border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+    .swipe-shell { position: relative; border-radius: var(--radius); overflow: hidden; }
     .swipe-actions { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: stretch; background: var(--bg-elev); border-radius: var(--radius); }
     .swipe-act-btn { width: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 800; color: #fff; }
     .swipe-act-copy { background: #2563EB; }
@@ -223,9 +226,9 @@
     .modal-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
     .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; padding: 14px 16px 20px; }
 
-    .routine-card { display: flex; flex-direction: column; gap: 10px; }
+    .routine-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; }
     .routine-card > .badge { align-self: flex-start; }
-    .routine-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .routine-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
     .day-pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .day-pill-row::-webkit-scrollbar { display: none; }
     .day-btn { padding: 7px 12px; border-radius: 11px; font-size: 12px; font-weight: 800; background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-2); white-space: nowrap; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
@@ -395,6 +398,7 @@
     const USER_PREFIX = 'gymflow_user_';
     const MIGRATE_KEYS = ['gymflow_osn_v9_7', 'gymflow_osn_v9_6', 'gymflow_osn_v9_5', 'gymflow_osn_v9_4', 'gymflow_osn_v9_3', 'gymflow_osn_v9_2', 'gymflow_osn_v9_1', 'gymflow_osn_v9_0', 'gymflow_osn_v8_3'];
     const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxB2cBbvydWNLXZeJy_JBgH4ziJVf2cIkgvY6qLeUfUV29JzRgPymT4EqkKJr9DHl-Lhg/exec";
+    const SHORTCUT_BY_SEC = { 60: 'Gym60', 90: 'Gym90', 120: 'Gym120' };
     const KG_TO_LB = 2.2046226218;
     const MAX_REST_SEC = 120;
 
@@ -893,16 +897,6 @@
       } else commit();
     }
 
-    function syncCarouselDepth() {
-      const wrap = document.querySelector('.carousel-depth'); if (!wrap) return;
-      const center = wrap.scrollLeft + wrap.clientWidth / 2;
-      wrap.querySelectorAll('.carousel-slide').forEach(slide => {
-        const sCenter = slide.offsetLeft + slide.offsetWidth / 2;
-        const dist = Math.min(1, Math.abs(center - sCenter) / Math.max(1, wrap.clientWidth * 0.78));
-        slide.style.transform = `scale(${(1 - dist * 0.06).toFixed(3)})`; slide.style.opacity = (1 - dist * 0.28).toFixed(2);
-      });
-    }
-
     function collapseAndRemove(el, cb) {
       if (!el) { cb(); return; }
       el.style.maxHeight = el.scrollHeight + 'px'; void el.offsetHeight; el.classList.add('is-collapsing'); setTimeout(cb, 280);
@@ -1116,9 +1110,6 @@
       return items;
     }
 
-    /* ==============================================================
-       MODO EXPRESS (30 / 45 / 60 MIN) CON COMPENSACION
-       ============================================================== */
     function applyExpressTimeToSession(targetMin) {
       const s = STATE.session; if (!s) return;
       const keepCount = targetMin <= 30 ? 3 : (targetMin <= 45 ? 4 : 5);
@@ -1479,7 +1470,7 @@
     function openOriginMenu(x, y, items) { originMenuItems = items; const menu = document.getElementById('origin-menu'), backdrop = document.getElementById('origin-backdrop'); if (!menu || !backdrop) return; menu.innerHTML = items.map((it, idx) => `<button class="origin-menu-item" data-action="origin-pick" data-idx="${idx}">${it.icon || ''}<span>${esc(it.label)}</span></button>`).join(''); const left = Math.max(12, Math.min(x, window.innerWidth - 235)), top = Math.max(12, Math.min(y, window.innerHeight - (items.length * 46 + 24))); menu.style.transformOrigin = `${Math.max(0, Math.min(x - left, 210))}px 0px`; menu.style.left = left + 'px'; menu.style.top = top + 'px'; backdrop.classList.add('open'); requestAnimationFrame(() => menu.classList.add('open')); }
     function closeOriginMenu() { document.getElementById('origin-menu')?.classList.remove('open'); document.getElementById('origin-backdrop')?.classList.remove('open'); }
 
-    function renderAll() { applyTheme(); updateHeaderBadges(); renderRutinas(); renderEntrenar(); renderCampana(); renderMiGym(); renderPerfil(); syncActiveTabVisibility(); requestAnimationFrame(() => { syncGlidePills(false); syncCarouselDepth(); }); }
+    function renderAll() { applyTheme(); updateHeaderBadges(); renderRutinas(); renderEntrenar(); renderCampana(); renderMiGym(); renderPerfil(); syncActiveTabVisibility(); requestAnimationFrame(() => syncGlidePills(false)); }
     function applyTheme() { document.documentElement.setAttribute('data-theme', STATE.theme === 'light' ? 'light' : 'dark'); document.getElementById('meta-theme-color')?.setAttribute('content', STATE.theme === 'light' ? '#EEF1F6' : '#16181D'); }
     function updateHeaderBadges() {
       const badge = document.getElementById('header-ai-badge');
@@ -1515,16 +1506,16 @@
       const list = isCustomTab ? (STATE.customRoutines || []) : allRoutines().filter(r => !r.isCustom && r.cycle === STATE.routineCycle);
 
       const cardsHtml = isCustomTab
-        ? (list.length ? list.map(r => `
+        ? (list.length ? `<div class="routine-stack">${list.map(r => `
             <div class="swipe-shell collapse-item" data-routine-shell="${esc(r.id)}">
               <div class="swipe-actions">
                 <button class="swipe-act-btn swipe-act-copy" data-action="duplicate-routine" data-routine-id="${esc(r.id)}">${ICONS.copy}<span>Copiar</span></button>
                 <button class="swipe-act-btn swipe-act-del" data-action="delete-routine" data-routine-id="${esc(r.id)}">${ICONS.trash}<span>Borrar</span></button>
               </div>
-              <div class="swipe-fg">${renderRoutineCardInner(r)}</div>
-            </div>`).join('')
+              <div class="swipe-fg routine-stack-item">${renderRoutineCardInner(r)}</div>
+            </div>`).join('')}</div>`
           : `<div class="card card-tight muted">Aún no tienes rutinas en <strong>Mis Rutinas</strong>. Usa <strong>Fabricar Coach</strong> o <strong>Manual</strong> arriba.</div>`)
-        : (list.length ? `<div class="carousel-depth" id="routines-carousel">${list.map(r => `<div class="carousel-slide collapse-item" data-routine-shell="${esc(r.id)}">${renderRoutineCardInner(r)}</div>`).join('')}</div>`
+        : (list.length ? `<div class="routine-stack">${list.map(r => `<div class="routine-stack-item collapse-item" data-routine-shell="${esc(r.id)}">${renderRoutineCardInner(r)}</div>`).join('')}</div>`
           : `<div class="card card-tight muted">Ocultaste todas las rutinas de este plan. Puedes restaurarlas en <strong>Perfil → Tema y Respaldo</strong>.</div>`);
 
       el.innerHTML = `
@@ -1544,13 +1535,6 @@
         </div>
         <div class="section-label"><span>${isCustomTab ? 'Mis Rutinas' : (STATE.routineCycle === 'plan3d' ? 'Plan 3 Días' : 'Plan Semanal')}</span><span>⋮ Opciones</span></div>
         ${cardsHtml}`;
-
-      const car = document.getElementById('routines-carousel');
-      if (car) {
-        let raf = null;
-        car.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { syncCarouselDepth(); raf = null; }); }, { passive: true });
-        requestAnimationFrame(syncCarouselDepth);
-      }
     }
 
     const MUSCLE_FILTER_GROUPS = ['Todos', 'Pecho', 'Espalda', 'Cuádriceps', 'Femoral', 'Glúteos', 'Hombros', 'Bíceps', 'Tríceps', 'Core'];
@@ -1692,7 +1676,7 @@
           <div class="rest-feed-box"><div class="flex-between mb-8"><span class="badge badge-accent">${esc(tip.cat)} · #${tip.id}/156</span><button class="btn btn-xs" data-action="next-tip">Siguiente</button></div><div style="font-size:12.5px">${esc(tip.text)}</div></div>`
           : `<div class="rest-compact-bar"><span class="badge badge-accent">Descanso rápido</span><div class="flex-row" style="gap:5px;flex-wrap:wrap">${[20,60,90,120].map(sec => `<button class="btn btn-xs ${rt.total === sec ? 'btn-primary' : ''}" data-action="set-rest-preset" data-sec="${sec}">${sec}s</button>`).join('')}</div></div>`}
           <div class="flex-between mt-8" style="padding-top:8px;border-top:1px solid var(--border)">
-            <span class="muted-xs">${ICONS.watch} Timer Nativo iOS (GymFlowTimer)</span>
+            <span class="muted-xs">${ICONS.watch} Timer Nativo iOS (Gym60/90/120)</span>
             <button class="ios-switch ${STATE.nativeTimerEnabled ? 'on' : ''}" data-action="toggle-native-timer"><span class="ios-switch-knob"></span></button>
           </div>
         </div>
@@ -1827,7 +1811,7 @@
         <div class="card"><div class="card-title mb-8">${ICONS.spark} Gemini AI</div><label class="field-lbl">Modelo</label><select class="mb-8" data-change-action="ai-model"><option value="gemini-3.5-flash-lite" ${STATE.ai.model==='gemini-3.5-flash-lite'?'selected':''}>gemini-3.5-flash-lite (por defecto)</option><option value="gemini-3.0-flash" ${STATE.ai.model==='gemini-3.0-flash'?'selected':''}>gemini-3.0-flash</option><option value="gemini-2.5-pro" ${STATE.ai.model==='gemini-2.5-pro'?'selected':''}>gemini-2.5-pro</option><option value="custom" ${STATE.ai.model==='custom'?'selected':''}>Personalizado</option></select><div class="${STATE.ai.model==='custom'?'':'hidden'} mb-8"><label class="field-lbl">Modelo personalizado</label><input type="text" value="${esc(STATE.ai.customModel)}" placeholder="ej. gemini-2.5-flash" data-input-action="ai-custom-model" /></div><label class="field-lbl">API Key</label><input type="password" class="mb-8" value="${esc(STATE.ai.apiKey)}" placeholder="AIza..." data-input-action="ai-key" /><div class="flex-between"><button class="btn btn-primary" data-action="verify-ai">Probar y Verificar API</button><span class="muted-xs">${STATE.ai.lastLatencyMs != null ? STATE.ai.lastLatencyMs + ' ms' : 'Sin prueba'}</span></div></div>
         <div class="ios-group">
           <button class="ios-row" data-action="open-sheets"><div class="ios-row-left"><div class="ios-ico-box">${ICONS.sheet}</div><div><div style="font-weight:700">Excel / Google Sheets</div><div class="muted-xs">${sheetsOk ? 'Pestaña automática por usuario' : 'Sin enlace'}</div></div></div>${ICONS.chevRight}</button>
-          <button class="ios-row" data-action="open-watch"><div class="ios-row-left"><div class="ios-ico-box">${ICONS.watch}</div><div><div style="font-weight:700">Apple Watch / Timer Nativo</div><div class="muted-xs">Atajo GymFlowTimer para descansos</div></div></div>${ICONS.chevRight}</button>
+          <button class="ios-row" data-action="open-watch"><div class="ios-row-left"><div class="ios-ico-box">${ICONS.watch}</div><div><div style="font-weight:700">Apple Watch / Timer Nativo</div><div class="muted-xs">Atajos Gym60 · Gym90 · Gym120</div></div></div>${ICONS.chevRight}</button>
           <button class="ios-row" data-action="open-backup"><div class="ios-row-left"><div class="ios-ico-box">${ICONS.sliders}</div><div><div style="font-weight:700">Tema y Respaldo</div><div class="muted-xs">Darkmode Wipe, exportar JSON y rutinas base</div></div></div>${ICONS.chevRight}</button>
         </div>`;
     }
@@ -1860,7 +1844,7 @@
     }
 
     function openSheetsModal() { const recent = STATE.logs.slice(-15).reverse(); openAppModal('Excel / Google Sheets', `<label class="field-lbl">Webhook centralizado (pestaña por usuario)</label><input type="url" class="mb-8" value="${esc(STATE.sheets.webhookUrl)}" data-input-action="sheets-url" /><div class="chip-row mb-12"><button class="btn btn-sm btn-primary" data-action="send-test-sheet">Enviar Prueba</button><button class="btn btn-sm" data-action="open-analytics-from-sheets">Análisis Excel</button><button class="btn btn-sm" data-action="export-csv">${ICONS.download} Exportar .csv</button></div><div class="table-wrap mb-12"><table><thead><tr><th>Fecha</th><th>Ejercicio</th><th>kg</th><th>Reps</th><th>RIR</th><th>1RM</th></tr></thead><tbody>${recent.length ? recent.map(r => `<tr><td>${esc(r.fecha)}</td><td>${esc(r.ejercicio)}</td><td>${esc(r.peso_kg)}</td><td>${esc(r.reps)}</td><td>${esc(r.rir)}</td><td>${esc(r.rm1_epley_kg)}</td></tr>`).join('') : '<tr><td colspan="6">Sin registros aún.</td></tr>'}</tbody></table></div><div class="flex-between mb-8"><span class="field-lbl" style="margin:0">Referencia Apps Script</span><button class="btn btn-xs" data-action="copy-gas">${ICONS.copy} Copiar</button></div><div class="code-box">${esc(APPS_SCRIPT_CODE)}</div>`, 'sheets'); }
-    function openWatchModal() { openAppModal('Apple Watch / Timer Nativo', `<div class="card card-tight mb-12"><div class="muted">1. Crea el atajo <strong>GymFlowTimer</strong> en Atajos de iPhone con <em>Iniciar temporizador de [Entrada del atajo] segundos</em>.<br/>2. Agrega al final <em>Abrir app → Safari</em> para volver automático.<br/>3. Activa <strong>Mostrar en el Apple Watch</strong> en la info del atajo.</div></div>`, 'watch'); }
+    function openWatchModal() { openAppModal('Apple Watch / Timer Nativo', `<div class="card card-tight mb-12"><div class="muted">Cada tiempo usa su propio atajo si existe: <strong>Gym60</strong> (60s), <strong>Gym90</strong> (90s) y <strong>Gym120</strong> (120s). Otros tiempos usan <strong>GymFlowTimer</strong>.<br/>Agrega al final <em>Abrir app → Safari</em> y activa <strong>Mostrar en el Apple Watch</strong>.</div></div>`, 'watch'); }
     function openBackupModal() { openAppModal('Tema y Respaldo', `<div class="ios-group"><div class="ios-row"><div><div style="font-weight:700">Modo Claro / Oscuro (Wipe)</div><div class="muted-xs">Actual: ${STATE.theme === 'light' ? 'Claro' : 'Oscuro'}</div></div><button class="ios-switch ${STATE.theme === 'light' ? 'on' : ''}" data-action="toggle-theme"><span class="ios-switch-knob"></span></button></div></div><div class="chip-row mb-12"><button class="btn btn-sm" data-action="restore-base-routines">${ICONS.refresh} Restaurar rutinas base</button><button class="btn btn-sm" data-action="export-json">${ICONS.download} Exportar JSON</button><button class="btn btn-sm" data-action="trigger-json-import">${ICONS.upload} Importar JSON</button></div><button class="btn btn-danger btn-block hold-btn btn-default-hold" data-hold-action="wipe-local" data-hold-ms="1200"><span class="hold-fill"></span><span class="hold-label">Mantén presionado: Borrar datos de este usuario</span></button>`, 'backup'); }
     function openCalisthenicsModal() { const c = STATE.calisthenics, round = CALISTHENICS_ROUNDS[c.roundIdx] || CALISTHENICS_ROUNDS[0]; openAppModal('Calistenia Matutina Quemagrasas', `<div class="cali-clock"><span class="badge ${c.phase === 'work' ? 'badge-accent' : 'badge-emerald'}">${c.phase === 'work' ? 'FASE TRABAJO' : 'DESCANSO'} · Ronda ${c.roundIdx + 1}/${CALISTHENICS_ROUNDS.length}</span><div class="cali-digits mt-8" id="cali-digits">${formatSec(c.remaining)}</div><div style="font-weight:800;margin-top:8px">${esc(round.name)}</div></div><div class="chip-row mb-12"><button class="btn btn-primary" style="flex:1" data-action="toggle-cali">${c.running ? 'Pausar' : 'Iniciar'}</button><button class="btn" data-action="reset-cali">Reiniciar</button></div><button class="btn btn-steel btn-block hold-btn" data-hold-action="finish-cali" data-hold-ms="1000"><span class="hold-fill"></span><span class="hold-label">Mantén presionado: Finalizar Calistenia</span></button>`, 'calisthenics'); }
     function openAiReplaceModal(exIdx) { const ex = STATE.session?.exercises[exIdx]; if (!ex) return; const candidates = Object.values(EXERCISES_DB).filter(x => x.id !== ex.exId && x.group === ex.group && (STATE.stationStatus[x.eqId] || 'Activa') === 'Activa').slice(0, 4); openAppModal('Reemplazo Compatible', `<div class="muted mb-12">Ocupada: <strong>${esc(ex.name)}</strong></div>${candidates.map(c => `<div class="card card-tight"><div class="flex-between"><div><div style="font-weight:800">${esc(c.name)}</div><div class="muted-xs">${esc(c.eqId)}</div></div><button class="btn btn-sm btn-primary" data-action="apply-replace" data-ex-idx="${exIdx}" data-new-ex-id="${esc(c.id)}">Usar</button></div></div>`).join('')}`, 'replace'); }
@@ -1869,7 +1853,12 @@
       const clamped = Math.min(MAX_REST_SEC, Math.max(10, parseInt(sec, 10) || 90));
       STATE.restTimer = { total: clamped, remaining: clamped, running: true, endsAt: Date.now() + clamped * 1000 };
       saveState(); updateRestUI();
-      if (triggerNative && STATE.nativeTimerEnabled) { try { window.location.href = `shortcuts://run-shortcut?name=GymFlowTimer&input=text&text=${clamped}`; } catch (e) {} }
+      if (triggerNative && STATE.nativeTimerEnabled) {
+        const dedicated = SHORTCUT_BY_SEC[clamped];
+        const shortcutName = dedicated || 'GymFlowTimer';
+        const inputParam = dedicated ? '' : `&input=text&text=${clamped}`;
+        try { window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutName)}${inputParam}`; } catch (e) {}
+      }
     }
     function updateRestUI() { const pill = document.getElementById('floating-rest-pill'), txt = document.getElementById('floating-rest-text'); const active = STATE.restTimer.running && STATE.restTimer.remaining > 0 && STATE.activeTab !== 'entrenar'; if (pill) pill.classList.toggle('visible', active); if (txt) txt.textContent = `Descanso ${formatSec(STATE.restTimer.remaining)}`; }
 
@@ -1901,7 +1890,7 @@
     function downloadFile(filename, content, mime) { const url = URL.createObjectURL(new Blob([content], { type: mime })); const a = Object.assign(document.createElement('a'), { href: url, download: filename }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 
     const ACTIONS = {
-      'nav-tab': (el) => { captureGlideRects(); STATE.activeTab = el.dataset.tab; saveState(); syncActiveTabVisibility(); updateRestUI(); requestAnimationFrame(() => { syncGlidePills(true); syncCarouselDepth(); }); },
+      'nav-tab': (el) => { captureGlideRects(); STATE.activeTab = el.dataset.tab; saveState(); syncActiveTabVisibility(); updateRestUI(); requestAnimationFrame(() => syncGlidePills(true)); },
       'toggle-theme': (el, ev) => toggleThemeWithWipe(el, ev),
       'submit-auth-login': () => submitAuthLogin(),
       'logout-user': () => logoutUser(),
@@ -1922,7 +1911,7 @@
           applyExpressTimeToSession(min);
         }
       },
-      'set-cycle': (el) => { captureGlideRects(); STATE.routineCycle = el.dataset.cycle; saveState(); renderRutinas(); requestAnimationFrame(() => { syncGlidePills(true); syncCarouselDepth(); }); },
+      'set-cycle': (el) => { captureGlideRects(); STATE.routineCycle = el.dataset.cycle; saveState(); renderRutinas(); requestAnimationFrame(() => syncGlidePills(true)); },
       'select-routine-day': (el) => { const rId = el.dataset.routineId, dIdx = +el.dataset.dayIdx || 0; STATE.dayByRoutine[rId] = dIdx; STATE.selectedRoutineId = rId; STATE.selectedDayIdx = dIdx; saveState(); renderRutinas(); },
       'start-routine': (el) => { const rId = el.dataset.routineId, dIdx = +el.dataset.dayIdx || 0; STATE.dayByRoutine[rId] = dIdx; STATE.selectedRoutineId = rId; STATE.selectedDayIdx = dIdx; STATE.session = createSessionFromRoutine(rId, dIdx); STATE.activeTab = 'entrenar'; saveState(); renderEntrenar(); syncActiveTabVisibility(); requestAnimationFrame(() => syncGlidePills(true)); },
       'open-forge': () => openForgeModal(),
@@ -1932,14 +1921,14 @@
       'run-forge': () => runBiomechForge(),
       'save-forged-routine': (el) => { const r = STATE.forgeDraft.preview; if (!r) return; const copy = JSON.parse(JSON.stringify(r)); copy.id = 'forged_' + Date.now(); STATE.customRoutines.push(copy); STATE.forgeDraft.preview = null; if (el.dataset.startNow === '1') { STATE.selectedRoutineId = copy.id; STATE.selectedDayIdx = 0; STATE.session = createSessionFromRoutine(copy.id, 0); STATE.activeTab = 'entrenar'; saveState(); closeAppModal(); renderRutinas(); renderEntrenar(); syncActiveTabVisibility(); requestAnimationFrame(() => syncGlidePills(true)); } else { STATE.routineCycle = 'custom'; saveState(); closeAppModal(); renderRutinas(); requestAnimationFrame(() => syncGlidePills(true)); } showToast('Rutina guardada', copy.name, true); },
       'open-exit-session': () => { openAppModal('¿Salir de la rutina?', `<div class="card card-tight mb-12"><div style="font-weight:800;margin-bottom:6px">Descartar entrenamiento actual</div><div class="muted">Se cerrará esta sesión sin contabilizarla como entrenamiento completado ni sumar XP de cierre.</div></div><div class="grid-2"><button class="btn" data-action="close-modal">Cancelar</button><button class="btn btn-danger" data-action="confirm-exit-session">Sí, descartar y salir</button></div>`, 'exit'); },
-      'confirm-exit-session': () => { STATE.session = null; STATE.restTimer.running = false; STATE.restTimer.remaining = 0; STATE.activeTab = 'rutinas'; saveState(); closeAppModal(); renderEntrenar(); renderRutinas(); syncActiveTabVisibility(); updateRestUI(); requestAnimationFrame(() => { syncGlidePills(true); syncCarouselDepth(); }); showToast('Sesión descartada', 'Volviste al inicio sin guardar cierre.', false); },
+      'confirm-exit-session': () => { STATE.session = null; STATE.restTimer.running = false; STATE.restTimer.remaining = 0; STATE.activeTab = 'rutinas'; saveState(); closeAppModal(); renderEntrenar(); renderRutinas(); syncActiveTabVisibility(); updateRestUI(); requestAnimationFrame(() => syncGlidePills(true)); showToast('Sesión descartada', 'Volviste al inicio sin guardar cierre.', false); },
       'open-routine-menu': (el, e) => { const id = el.dataset.routineId; openOriginMenu(e.clientX, e.clientY, [ { label: 'Editar rutina', icon: ICONS.edit, onSelect: () => openBuilderModal(id) }, { label: 'Analizar con IA (Coach)', icon: ICONS.spark, onSelect: () => analyzeRoutineAsCoach(id) }, { label: 'Duplicar en Mis Rutinas', icon: ICONS.copy, onSelect: () => ACTIONS['duplicate-routine']({ dataset: { routineId: id } }) }, { label: 'Eliminar / Ocultar', icon: ICONS.trash, onSelect: () => ACTIONS['delete-routine']({ dataset: { routineId: id } }) } ]); },
       'analyze-routine-ai': (el) => analyzeRoutineAsCoach(el.dataset.routineId),
       'duplicate-routine': (el) => { const orig = getRoutineById(el.dataset.routineId); if (!orig) return; const copy = JSON.parse(JSON.stringify(orig)); copy.id = 'custom_' + Date.now(); copy.name = orig.name + ' (Copia)'; copy.isCustom = true; STATE.customRoutines.push(copy); STATE.routineCycle = 'custom'; saveState(); renderRutinas(); requestAnimationFrame(() => syncGlidePills(true)); showToast('Rutina duplicada', copy.name, false); },
-      'delete-routine': (el) => { const id = el.dataset.routineId, shell = document.querySelector(`[data-routine-shell="${id}"]`); const isBase = ROUTINES.some(r => r.id === id); collapseAndRemove(shell, () => { if (isBase) { if (!STATE.hiddenRoutines.includes(id)) STATE.hiddenRoutines.push(id); delete STATE.routineOverrides[id]; } else STATE.customRoutines = (STATE.customRoutines || []).filter(r => r.id !== id); if (STATE.session && STATE.session.routineId === id) STATE.session = null; saveState(); renderRutinas(); requestAnimationFrame(() => { syncGlidePills(false); syncCarouselDepth(); }); showToast(isBase ? 'Rutina ocultada' : 'Rutina eliminada', isBase ? 'Restaurable desde Perfil.' : 'Quitada de Mis Rutinas.', false); }); },
+      'delete-routine': (el) => { const id = el.dataset.routineId, shell = document.querySelector(`[data-routine-shell="${id}"]`); const isBase = ROUTINES.some(r => r.id === id); collapseAndRemove(shell, () => { if (isBase) { if (!STATE.hiddenRoutines.includes(id)) STATE.hiddenRoutines.push(id); delete STATE.routineOverrides[id]; } else STATE.customRoutines = (STATE.customRoutines || []).filter(r => r.id !== id); if (STATE.session && STATE.session.routineId === id) STATE.session = null; saveState(); renderRutinas(); requestAnimationFrame(() => syncGlidePills(false)); showToast(isBase ? 'Rutina ocultada' : 'Rutina eliminada', isBase ? 'Restaurable desde Perfil.' : 'Quitada de Mis Rutinas.', false); }); },
       'restore-base-routines': () => { STATE.hiddenRoutines = []; STATE.routineOverrides = {}; saveState(); closeAppModal(); renderRutinas(); showToast('Rutinas base restauradas', 'Plan 3 Días y Plan Semanal restablecidos.', true); },
       'compress-session': () => compressCurrentSession(),
-      'toggle-native-timer': () => { STATE.nativeTimerEnabled = !STATE.nativeTimerEnabled; saveState(); renderEntrenar(true); requestAnimationFrame(() => syncGlidePills(false)); showToast('Timer Nativo iOS', STATE.nativeTimerEnabled ? 'Activado (GymFlowTimer).' : 'Desactivado.', false); },
+      'toggle-native-timer': () => { STATE.nativeTimerEnabled = !STATE.nativeTimerEnabled; saveState(); renderEntrenar(true); requestAnimationFrame(() => syncGlidePills(false)); showToast('Timer Nativo iOS', STATE.nativeTimerEnabled ? 'Activado (Gym60/90/120).' : 'Desactivado.', false); },
       'confirm-set-tap': (el) => confirmSet(+el.dataset.exIdx, +el.dataset.setIdx),
       'toggle-set-collapse': (el) => { const st = STATE.session?.exercises[+el.dataset.exIdx]?.sets[+el.dataset.setIdx]; if (st) { st.collapsed = !st.collapsed; saveState(); renderEntrenar(true); requestAnimationFrame(() => syncGlidePills(false)); } },
       'toggle-ex-collapse': (el) => { const s = STATE.session, idx = +el.dataset.exIdx, ex = s?.exercises[idx]; if (!ex) return; const activeIdx = s.exercises.findIndex(e => e.sets.filter(x => !x.isWarmup).some(x => !x.confirmed)); const allDone = ex.sets.filter(x => !x.isWarmup).every(x => x.confirmed); const isUp = activeIdx >= 0 && idx > activeIdx; const currentlyOpen = ex.toggleState === 1 ? true : (ex.toggleState === -1 ? false : (!allDone && !isUp)); ex.toggleState = currentlyOpen ? -1 : 1; saveState(); renderEntrenar(true); requestAnimationFrame(() => syncGlidePills(false)); },
@@ -1961,7 +1950,7 @@
       'builder-muscle-filter': (el) => { STATE.builderDraft.muscleFilter = el.dataset.group; openBuilderModal(); },
       'optimize-builder-ai': () => optimizeBuilderWithAI(),
       'builder-toggle-ex': (el) => { const b = STATE.builderDraft, dIdx = b.activeDayIdx || 0; b.daysExIds[dIdx] = b.daysExIds[dIdx] || []; const id = el.dataset.exId, arr = b.daysExIds[dIdx], idx = arr.indexOf(id); if (idx >= 0) arr.splice(idx, 1); else { if (id === 'curl_ez' && arr.includes('curl_ez')) { showToast('Límite EQ-24', 'Máximo 1 barra EZ por día.', false); return; } arr.push(id); } saveState(); const grid = document.getElementById('builder-ex-grid'); if (grid) grid.innerHTML = getBuilderExGridHtml(); const pills = document.getElementById('builder-selected-pills'); if (pills) pills.innerHTML = arr.map((x, i) => `<button class="sel-pill" data-action="builder-toggle-ex" data-ex-id="${x}"><span>${i + 1}. ${esc(EXERCISES_DB[x]?.name || x)}</span><span>×</span></button>`).join('') || '<span class="muted-xs">Toca ejercicios abajo para agregarlos a este día.</span>'; },
-      'save-custom-routine': () => { const b = STATE.builderDraft, name = (b.name || document.getElementById('builder-name')?.value || '').trim() || 'Rutina Personalizada'; const cycle = document.getElementById('builder-cycle')?.value || 'plan3d'; const dCount = b.scope === 'single' ? 1 : Math.max(2, Math.min(7, parseInt(document.getElementById('builder-days')?.value, 10) || 3)); const days = Array.from({ length: dCount }, (_, dIdx) => { const isRec = dCount === 7 && dIdx === 6; const rawIds = (b.daysExIds[dIdx] && b.daysExIds[dIdx].length) ? b.daysExIds[dIdx] : (b.daysExIds[0] && b.daysExIds[0].length ? b.daysExIds[0] : ['press_pecho_maq','jalon_maq','prensa_45']); const setsPerEx = rawIds.length <= 5 ? 6 : 4; const exercises = rawIds.map((exId, i) => { const ex = EXERCISES_DB[exId] || EXERCISES_DB.press_pecho_maq; const canFinal = !isRec && ex.finalEligible && i >= Math.floor(rawIds.length / 2); return { exId: ex.id, sets: setsPerEx, reps: ex.reps, restSec: Math.min(MAX_REST_SEC, ex.rest), finalProtocol: canFinal, defaultTech: canFinal ? 'Drop Set' : 'Normal' }; }); return { dayName: dCount === 1 ? 'Día Único · Personalizado' : `Día ${dIdx + 1} · ${isRec ? 'Recuperación Activa' : 'Personalizado'}`, muscles: [...new Set(exercises.map(x => EXERCISES_DB[x.exId].group))], estMin: calcDayEstMin(exercises), exercises }; }); if (b.editingId) { const isBase = ROUTINES.some(r => r.id === b.editingId); const updated = { id: b.editingId, name, desc: b.aiNote || `Editada · ${dCount} día(s).`, cycle, isRecovery: dCount === 7, isCustom: !isBase, days }; if (isBase) STATE.routineOverrides[b.editingId] = updated; else STATE.customRoutines = STATE.customRoutines.map(r => r.id === b.editingId ? updated : r); } else { STATE.customRoutines.push({ id: 'manual_' + Date.now(), name, desc: b.aiNote || `Personalizada · ${dCount} día(s).`, cycle, isRecovery: false, isCustom: true, days }); STATE.routineCycle = 'custom'; } saveState(); closeAppModal(); renderRutinas(); requestAnimationFrame(() => { syncGlidePills(true); syncCarouselDepth(); }); showToast('Rutina guardada', name, true); },
+      'save-custom-routine': () => { const b = STATE.builderDraft, name = (b.name || document.getElementById('builder-name')?.value || '').trim() || 'Rutina Personalizada'; const cycle = document.getElementById('builder-cycle')?.value || 'plan3d'; const dCount = b.scope === 'single' ? 1 : Math.max(2, Math.min(7, parseInt(document.getElementById('builder-days')?.value, 10) || 3)); const days = Array.from({ length: dCount }, (_, dIdx) => { const isRec = dCount === 7 && dIdx === 6; const rawIds = (b.daysExIds[dIdx] && b.daysExIds[dIdx].length) ? b.daysExIds[dIdx] : (b.daysExIds[0] && b.daysExIds[0].length ? b.daysExIds[0] : ['press_pecho_maq','jalon_maq','prensa_45']); const setsPerEx = rawIds.length <= 5 ? 6 : 4; const exercises = rawIds.map((exId, i) => { const ex = EXERCISES_DB[exId] || EXERCISES_DB.press_pecho_maq; const canFinal = !isRec && ex.finalEligible && i >= Math.floor(rawIds.length / 2); return { exId: ex.id, sets: setsPerEx, reps: ex.reps, restSec: Math.min(MAX_REST_SEC, ex.rest), finalProtocol: canFinal, defaultTech: canFinal ? 'Drop Set' : 'Normal' }; }); return { dayName: dCount === 1 ? 'Día Único · Personalizado' : `Día ${dIdx + 1} · ${isRec ? 'Recuperación Activa' : 'Personalizado'}`, muscles: [...new Set(exercises.map(x => EXERCISES_DB[x.exId].group))], estMin: calcDayEstMin(exercises), exercises }; }); if (b.editingId) { const isBase = ROUTINES.some(r => r.id === b.editingId); const updated = { id: b.editingId, name, desc: b.aiNote || `Editada · ${dCount} día(s).`, cycle, isRecovery: dCount === 7, isCustom: !isBase, days }; if (isBase) STATE.routineOverrides[b.editingId] = updated; else STATE.customRoutines = STATE.customRoutines.map(r => r.id === b.editingId ? updated : r); } else { STATE.customRoutines.push({ id: 'manual_' + Date.now(), name, desc: b.aiNote || `Personalizada · ${dCount} día(s).`, cycle, isRecovery: false, isCustom: true, days }); STATE.routineCycle = 'custom'; } saveState(); closeAppModal(); renderRutinas(); requestAnimationFrame(() => syncGlidePills(true)); showToast('Rutina guardada', name, true); },
       'open-calisthenics': () => openCalisthenicsModal(),
       'toggle-cali': () => { const c = STATE.calisthenics; c.running = !c.running; if (c.running) c.phaseEndsAt = Date.now() + c.remaining * 1000; saveState(); openCalisthenicsModal(); },
       'reset-cali': () => { STATE.calisthenics = { roundIdx: 0, phase: 'work', remaining: CALISTHENICS_ROUNDS[0].work, running: false, phaseEndsAt: null }; saveState(); openCalisthenicsModal(); },
@@ -2031,7 +2020,7 @@
         holdRaf = requestAnimationFrame(step);
         holdTimer = setTimeout(() => {
           const b = activeHoldBtn; cancelHold(); if (!b) return; const h = b.dataset.holdAction;
-          if (h === 'finish-workout') { const s = STATE.session; STATE.rpg.completedSessions += 1; STATE.rpg.xp += 120; checkTrophies(); const html = `<div class="card card-tight"><div style="font-size:16px;font-weight:900">${esc(s ? s.routineName : 'Sesión')}</div><div class="muted mt-8">Series confirmadas: ${s ? s.confirmedCount : 0} · Volumen: ${s ? Math.round(s.totalVolumeKg) : 0} kg · +120 XP</div></div><button class="btn btn-primary btn-block mt-12" data-action="close-modal">Volver al Inicio</button>`; STATE.session = null; STATE.restTimer.running = false; STATE.restTimer.remaining = 0; STATE.activeTab = 'rutinas'; saveState(); renderEntrenar(); renderRutinas(); renderCampana(); syncActiveTabVisibility(); updateRestUI(); requestAnimationFrame(() => { syncGlidePills(true); syncCarouselDepth(); }); openAppModal('Entrenamiento Finalizado', html, 'finish'); }
+          if (h === 'finish-workout') { const s = STATE.session; STATE.rpg.completedSessions += 1; STATE.rpg.xp += 120; checkTrophies(); const html = `<div class="card card-tight"><div style="font-size:16px;font-weight:900">${esc(s ? s.routineName : 'Sesión')}</div><div class="muted mt-8">Series confirmadas: ${s ? s.confirmedCount : 0} · Volumen: ${s ? Math.round(s.totalVolumeKg) : 0} kg · +120 XP</div></div><button class="btn btn-primary btn-block mt-12" data-action="close-modal">Volver al Inicio</button>`; STATE.session = null; STATE.restTimer.running = false; STATE.restTimer.remaining = 0; STATE.activeTab = 'rutinas'; saveState(); renderEntrenar(); renderRutinas(); renderCampana(); syncActiveTabVisibility(); updateRestUI(); requestAnimationFrame(() => syncGlidePills(true)); openAppModal('Entrenamiento Finalizado', html, 'finish'); }
           else if (h === 'finish-cali') { STATE.calisthenics = { roundIdx: 0, phase: 'work', remaining: CALISTHENICS_ROUNDS[0].work, running: false, phaseEndsAt: null }; STATE.rpg.calisthenicsSessions += 1; STATE.rpg.xp += 150; checkTrophies(); saveState(); closeAppModal(); showToast('Calistenia completada', '+150 XP sumados.', true); }
           else if (h === 'wipe-local') { localStorage.removeItem(getUserStorageKey(CURRENT_USER)); STATE = loadState(CURRENT_USER); saveState(); closeAppModal(); renderAll(); showToast('Datos borrados', 'Perfil reiniciado.', false); }
         }, dur);
@@ -2042,7 +2031,7 @@
       document.getElementById('hidden-csv-input').addEventListener('change', (e) => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { const lines = String(reader.result || '').split(/\r?\n/).filter(Boolean); if (lines.length > 1) { const headers = parseCSVLine(lines[0]); mergeLogs(lines.slice(1).map(l => { const vals = parseCSVLine(l); return Object.fromEntries(headers.map((h, i) => [h, vals[i] ?? ''])); })); saveState(); renderCampana(); requestAnimationFrame(() => syncGlidePills(false)); showToast('CSV Importado', `${lines.length - 1} filas procesadas.`, false); } }; reader.readAsText(file); e.target.value = ''; });
       document.getElementById('hidden-json-input').addEventListener('change', (e) => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { localStorage.setItem(getUserStorageKey(CURRENT_USER), JSON.stringify(JSON.parse(String(reader.result || '{}')))); STATE = loadState(CURRENT_USER); renderAll(); showToast('Respaldo JSON restaurado', APP_VERSION, true); } catch (err) { showToast('JSON inválido', err.message, false); } }; reader.readAsText(file); e.target.value = ''; });
       window.addEventListener('online', flushPendingQueue);
-      window.addEventListener('resize', () => requestAnimationFrame(() => { syncGlidePills(false); syncCarouselDepth(); }));
+      window.addEventListener('resize', () => requestAnimationFrame(() => syncGlidePills(false)));
     }
 
     setInterval(() => {
